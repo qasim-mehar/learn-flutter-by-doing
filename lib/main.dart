@@ -7,6 +7,15 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  @override
+  Widget build(BuildContext contex) {
+    return MaterialApp(title: "CitiesView", home: CountryList());
+  }
+}
+
+class CountryList extends StatelessWidget {
+  const CountryList({super.key});
+  // final String title;
   final List<Map<String, String>> cities = [
     {
       "name": "Faisal Mosque",
@@ -38,18 +47,36 @@ class MyApp extends StatelessWidget {
     },
   ];
   @override
-  Widget build(BuildContext contex) {
-    return MaterialApp(title: "CitiesView", home: CountryList());
-  }
-}
-
-class CountryList extends StatelessWidget {
-  const CountryList({super.key});
-  // final String title;
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Cities list around the world")),
+      body: ListView.builder(
+        itemBuilder: (context, index) {
+          var city = cities[index];
+          return Card(
+            margin: EdgeInsets.all(8),
+            child: Row(
+              children: [
+                Image.network(city['image']!, height: 100, width: 120),
+                SizedBox(width: 10),
+                Column(
+                  children: [
+                    Text(
+                      city["name"]!,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(city["country"]!),
+                    Text(city["population"]!),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
