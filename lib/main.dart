@@ -68,7 +68,13 @@ class CountryList extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(city["country"]!),
+                    Text(
+                      city["country"]!,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
                     Text(city["population"]!),
                   ],
                 ),
